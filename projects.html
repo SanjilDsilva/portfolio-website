@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjil — Projects</title>
+
+    <!-- TailwindCSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #8B5CF6;
+            --secondary: #EC4899;
+            --darker: #020617;
+            --light: #F8FAFC;
+        }
+
+        body {
+            background-color: var(--darker);
+            color: var(--light);
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .card {
+            background: rgba(15,23,42,0.7);
+            border: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(12px);
+            transition: 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(139,92,246,0.2);
+        }
+
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            position: fixed;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            mix-blend-mode: screen;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            opacity: 0.6;
+            z-index: 9999;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            position: fixed;
+            border: 1px solid rgba(139,92,246,0.4);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: 0.2s ease;
+            z-index: 9998;
+        }
+
+        @media(max-width:768px) {
+            .cursor, .cursor-follower { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Cursor -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- Navbar -->
+<header class="fixed top-0 left-0 w-full bg-opacity-60 backdrop-blur-xl bg-gray-900 z-50 shadow-lg">
+    <div class="container mx-auto px-6 py-4">
+        <nav class="flex items-center justify-between">
+            <a class="text-xl font-bold gradient-text" href="index.html">Sanjil</a>
+
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html#about" class="hover:text-purple-400">About</a>
+                <a href="index.html#skills" class="hover:text-purple-400">Skills</a>
+                <a href="index.html#experience" class="hover:text-purple-400">Experience</a>
+                <a href="#top" class="hover:text-purple-400">Projects</a>
+                <a href="index.html#certifications" class="hover:text-purple-400">Certifications</a>
+                <a href="index.html#contact" class="hover:text-purple-400">Contact</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<div class="pt-28"></div>
+
+<!-- Page Title -->
+<section class="text-center py-10">
+    <h1 class="text-4xl font-bold">All <span class="gradient-text">Projects</span></h1>
+    <p class="text-gray-400 mt-3">A collection of all my technical work and AI projects</p>
+</section>
+
+<!-- Main Projects Container -->
+<section class="px-6 pb-20">
+    <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+        <!-- Phi-3 Mini -->
+        <div id="phi3" class="card p-6 rounded-xl">
+            <h3 class="text-xl font-bold mb-3">Phi-3 Mini LoRA/QLoRA Fine-Tuning Pipeline</h3>
+            <p class="text-gray-400 mb-4">
+                Complete fine-tuning pipeline using PEFT, LoRA/QLoRA, Accelerate, quantization,
+                preprocessing, evaluation (ROUGE-L, BERTScore), and Docker-deployable FastAPI server.
+            </p>
+            <a href="https://github.com/SanjilDsilva" target="_blank" class="text-purple-400 hover:text-purple-300">
+                GitHub →
+            </a>
+        </div>
+
+        <!-- Driver Fatigue -->
+        <div id="driver" class="card p-6 rounded-xl">
+            <h3 class="text-xl font-bold mb-3">Driver Fatigue Detection</h3>
+            <p class="text-gray-400 mb-4">
+                Real-time computer vision system detecting eye closure, yawning, and drowsiness using
+                facial landmark ratios and CNN models.
+            </p>
+            <a href="https://github.com/SanjilDsilva/driver-fatigue-detection" target="_blank" class="text-purple-400 hover:text-purple-300">
+                GitHub →
+            </a>
+        </div>
+
+        <!-- Fake News -->
+        <div id="fakenews" class="card p-6 rounded-xl">
+            <h3 class="text-xl font-bold mb-3">Fake News Detector</h3>
+            <p class="text-gray-400 mb-4">
+                Machine learning classifier using TF-IDF + Logistic Regression for identifying 
+                misinformation in digital text.
+            </p>
+            <a href="https://github.com/SanjilDsilva/fake-news-detector" target="_blank" class="text-purple-400 hover:text-purple-300">
+                GitHub →
+            </a>
+        </div>
+
+        <!-- Whisper Transcriber -->
+        <div id="whisper" class="card p-6 rounded-xl">
+            <h3 class="text-xl font-bold mb-3">YouTube Whisper Transcriber</h3>
+            <p class="text-gray-400 mb-4">
+                End-to-end YouTube audio downloader + Whisper transcription GUI built with Tkinter.
+            </p>
+            <a href="https://github.com/SanjilDsilva/YT-transcriber" target="_blank" class="text-purple-400 hover:text-purple-300">
+                GitHub →
+            </a>
+        </div>
+
+        <!-- Emotion Detection -->
+        <div id="emotion" class="card p-6 rounded-xl">
+            <h3 class="text-xl font-bold mb-3">Emotion Detection System</h3>
+            <p class="text-gray-400 mb-4">
+                CNN-based real-time emotion recognition using facial expression datasets and OpenCV.
+            </p>
+            <a href="https://github.com/SanjilDsilva/emotion-detector" target="_blank" class="text-purple-400 hover:text-purple-300">
+                GitHub →
+            </a>
+        </div>
+
+        <!-- Banking System -->
+        <div id="bank" class="card p-6 rounded-xl">
+            <h3 class="text-xl font-bold mb-3">Banking System</h3>
+            <p class="text-gray-400 mb-4">
+                Python-based account management system with user authentication, withdrawals, deposits,
+                and transaction log tracking.
+            </p>
+            <a href="https://github.com/SanjilDsilva/banking-system" target="_blank" class="text-purple-400 hover:text-purple-300">
+                GitHub →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-6 text-center text-gray-500">
+    © 2025 Sanjil D'Silva — All rights reserved.
+</footer>
+
+<!-- Cursor JS -->
+<script>
+    const cursor = document.querySelector('.cursor');
+    const follower = document.querySelector('.cursor-follower');
+
+    document.addEventListener('mousemove', e => {
+        cursor.style.left = e.pageX + 'px';
+        cursor.style.top = e.pageY + 'px';
+
+        follower.style.left = e.pageX + 'px';
+        follower.style.top = e.pageY + 'px';
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjil Cleetus D'Silva - Portfolio</title>
+
+    <!-- TailwindCSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animations -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+    <!-- Styles -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #8B5CF6;
+            --secondary: #EC4899;
+            --dark: #0F172A;
+            --darker: #020617;
+            --light: #F8FAFC;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .glow-circle {
+            position: relative;
+        }
+
+        .glow-circle::before {
+            content: "";
+            position: absolute;
+            inset: -20px;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(139,92,246,0.6) 0%,
+                    rgba(236,72,153,0.4) 30%,
+                    transparent 70%);
+            filter: blur(45px);
+            z-index: 0;
+        }
+
+        .neon-ring {
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            z-index: -1;
+        }
+
+        .glow-circle img {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.4s ease;
+        }
+
+        .glow-circle:hover img {
+            transform: scale(1.1);
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(139,92,246,0.1);
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 7px;
+            top: 25px;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+        }
+
+        .cursor {
+            width: 18px;
+            height: 18px;
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+            opacity: 0.6;
+            z-index: 9999;
+        }
+
+        .cursor-follower {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(139,92,246,0.3);
+            border-radius: 50%;
+            position: absolute;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: all 0.15s ease;
+            z-index: 9998;
+        }
+
+        .skill-pill {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .skill-pill:hover {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .gradient-border {
+            border: 2px solid transparent;
+            background: linear-gradient(var(--darker), var(--darker)) padding-box,
+                        linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Cursor -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- Navigation -->
+<header class="fixed top-0 left-0 w-full bg-opacity-60 backdrop-blur-xl bg-gray-900 z-50 shadow-lg">
+    <div class="container mx-auto px-6 py-4">
+        <nav class="flex items-center justify-between">
+            <span class="text-xl font-bold gradient-text">Sanjil</span>
+
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="hover:text-purple-400">About</a>
+                <a href="#skills" class="hover:text-purple-400">Skills</a>
+                <a href="#experience" class="hover:text-purple-400">Experience</a>
+                <a href="#projects" class="hover:text-purple-400">Projects</a>
+                <a href="#certifications" class="hover:text-purple-400">Certifications</a>
+                <a href="#contact" class="hover:text-purple-400">Contact</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="min-h-screen flex items-center justify-center pt-32 px-6">
+    <div class="container mx-auto flex flex-col md:flex-row items-center justify-between">
+
+        <!-- Left -->
+        <div class="md:w-1/2" data-aos="fade-right">
+            <h1 class="text-5xl font-bold mb-4">
+                Hi, I'm <span class="gradient-text">Sanjil</span>
+            </h1>
+
+            <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                AI/ML Engineer specializing in LLM pipelines, LoRA/QLoRA fine-tuning,
+                computer vision, NLP and RAG systems. Passionate about building
+                production-grade AI systems with strong engineering, measurable performance,
+                and clean deployment practices.
+            </p>
+
+            <div class="flex gap-4">
+                <a href="#contact" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-500 rounded-lg">
+                    Contact Me
+                </a>
+                <a href="./projects.html" class="px-6 py-3 border border-purple-500 rounded-lg hover:bg-purple-800">
+                    View Projects
+                </a>
+            </div>
+        </div>
+
+        <!-- Right: Neon Glowing Circular Photo -->
+        <div class="relative glow-circle md:w-1/2 flex justify-center mt-12 md:mt-0" data-aos="fade-left">
+            <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden">
+                <div class="neon-ring"></div>
+
+                <img src="profile1.jpg"
+                     class="absolute inset-0 w-full h-full object-cover rounded-full"
+                     style="filter: brightness(1.0) contrast(0.85) saturate(1.0) blur(0.5px);">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-20 px-6">
+    <div class="container mx-auto gradient-border p-8">
+        <h2 class="text-4xl font-bold text-center mb-6" data-aos="fade-up">
+            About <span class="gradient-text">Me</span>
+        </h2>
+
+        <p class="text-gray-300 text-lg leading-relaxed" data-aos="fade-up">
+            Final-year B.Tech CSE (AI & ML) student with experience in LLM pipelines,
+            LoRA/QLoRA fine-tuning, RAG chatbots, NLP, and computer vision systems.
+            Skilled in HuggingFace, PEFT, TensorFlow, Python, FastAPI, Milvus and cloud deployment.
+        </p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-20 px-6 bg-gray-900 bg-opacity-40">
+    <div class="container mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-12" data-aos="fade-up">
+            My <span class="gradient-text">Skills</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            <!-- Languages -->
+            <div class="card p-6 rounded-lg" data-aos="zoom-in">
+                <h3 class="text-xl font-bold mb-4">Languages</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-pill">Python</span>
+                    <span class="skill-pill">Java</span>
+                    <span class="skill-pill">C</span>
+                    <span class="skill-pill">C++</span>
+                </div>
+            </div>
+
+            <!-- AI/ML -->
+            <div class="card p-6 rounded-lg" data-aos="zoom-in" data-aos-delay="150">
+                <h3 class="text-xl font-bold mb-4">AI/ML</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-pill">TensorFlow</span>
+                    <span class="skill-pill">Keras</span>
+                    <span class="skill-pill">Scikit-learn</span>
+                    <span class="skill-pill">HuggingFace</span>
+                    <span class="skill-pill">LoRA</span>
+                    <span class="skill-pill">QLoRA</span>
+                    <span class="skill-pill">PEFT</span>
+                    <span class="skill-pill">Milvus</span>
+                    <span class="skill-pill">Whisper</span>
+                </div>
+            </div>
+
+            <!-- Concepts -->
+            <div class="card p-6 rounded-lg" data-aos="zoom-in" data-aos-delay="300">
+                <h3 class="text-xl font-bold mb-4">Concepts</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-pill">LLM Pipelines</span>
+                    <span class="skill-pill">RAG Systems</span>
+                    <span class="skill-pill">NLP</span>
+                    <span class="skill-pill">Computer Vision</span>
+                    <span class="skill-pill">Deep Learning</span>
+                </div>
+            </div>
+
+            <!-- Tools -->
+            <div class="card p-6 rounded-lg" data-aos="zoom-in" data-aos-delay="450">
+                <h3 class="text-xl font-bold mb-4">Tools</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-pill">FastAPI</span>
+                    <span class="skill-pill">Docker</span>
+                    <span class="skill-pill">AWS</span>
+                    <span class="skill-pill">Git</span>
+                    <span class="skill-pill">VS Code</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="py-20 px-6">
+    <div class="container mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-12" data-aos="fade-up">
+            My <span class="gradient-text">Experience</span>
+        </h2>
+
+        <div class="relative pl-8">
+
+            <!-- Line -->
+            <span class="timeline-line"></span>
+
+            <!-- iLogicPlus -->
+            <div class="relative mb-12" data-aos="fade-left">
+                <h3 class="text-2xl font-bold">AI/ML Engineer Intern</h3>
+                <p class="text-gray-400 mb-2">iLogicPlus Solutions • May 2025 • Remote</p>
+                <p class="text-gray-300">
+                    Built an LLM-based RAG chatbot using LLaMA, Milvus, and AWS Lex.
+                    Improved retrieval accuracy and reduced response latency by ~30%.
+                </p>
+            </div>
+
+            <!-- Cognifyz -->
+            <div class="relative mb-12" data-aos="fade-left" data-aos-delay="150">
+                <h3 class="text-2xl font-bold">Machine Learning Intern</h3>
+                <p class="text-gray-400 mb-2">Cognifyz Technologies • 2024 • Remote</p>
+                <p class="text-gray-300">
+                    Implemented ML models using Scikit-Learn and improved predictive accuracy by 12%.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-20 px-6 bg-gray-900 bg-opacity-50">
+    <div class="container mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-12" data-aos="fade-up">
+            Featured <span class="gradient-text">Projects</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Phi-3 -->
+            <a href="projects.html#phi3" class="card p-6 rounded-lg block" data-aos="zoom-in">
+                <h3 class="text-xl font-bold mb-2">Phi-3 Mini LoRA/QLoRA Pipeline</h3>
+                <p class="text-gray-400">End-to-end fine-tuning pipeline with evaluation & FastAPI deployment.</p>
+            </a>
+
+            <!-- Driver -->
+            <a href="projects.html#driver" class="card p-6 rounded-lg block" data-aos="zoom-in" data-aos-delay="150">
+                <h3 class="text-xl font-bold mb-2">Driver Fatigue Detection</h3>
+                <p class="text-gray-400">Real-time drowsiness detection using CV.</p>
+            </a>
+
+            <!-- Whisper -->
+            <a href="projects.html#whisper" class="card p-6 rounded-lg block" data-aos="zoom-in" data-aos-delay="300">
+                <h3 class="text-xl font-bold mb-2">YouTube Whisper Transcriber</h3>
+                <p class="text-gray-400">Speech-to-text transcription using Whisper + Tkinter UI.</p>
+            </a>
+
+        </div>
+
+        <div class="text-center mt-10">
+            <a href="./projects.html" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-500 rounded-lg">
+                View All Projects →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="py-20 px-6">
+    <div class="container mx-auto gradient-border p-8">
+        <h2 class="text-4xl font-bold text-center mb-8" data-aos="fade-up">
+            Certifications
+        </h2>
+
+        <ul class="text-gray-300 space-y-3 text-lg" data-aos="fade-up">
+            <li>• Machine Learning — Great Learning</li>
+            <li>• Full Stack Foundation (Core Java) — L&T EduTech</li>
+            <li>• Cybersecurity Essentials — Cisco Networking Academy</li>
+            <li>• NCC ‘B’ Certificate</li>
+        </ul>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 px-6 bg-gray-900 bg-opacity-40">
+    <div class="container mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-6" data-aos="fade-up">
+            Get in <span class="gradient-text">Touch</span>
+        </h2>
+
+        <div class="space-y-3 text-lg" data-aos="fade-up">
+            <p><i class="fas fa-envelope text-purple-400 mr-2"></i> sanjildsilva@gmail.com</p>
+            <p><i class="fas fa-phone text-purple-400 mr-2"></i> +91 6238032174</p>
+            <p>
+                <i class="fab fa-linkedin text-purple-400 mr-2"></i>
+                <a href="https://linkedin.com/in/sanjildsilva" class="hover:text-purple-300">linkedin.com/in/sanjildsilva</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-6 text-center text-gray-500">
+    © 2025 Sanjil D'Silva. All rights reserved.
+</footer>
+
+<!-- AOS Script -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init({ duration: 900, once: true });</script>
+
+<!-- Cursor JS -->
+<script>
+    const cursor = document.querySelector('.cursor');
+    const follower = document.querySelector('.cursor-follower');
+
+    document.addEventListener('mousemove', e => {
+        cursor.style.left = `${e.pageX}px`;
+        cursor.style.top = `${e.pageY}px`;
+
+        follower.style.left = `${e.pageX}px`;
+        follower.style.top = `${e.pageY}px`;
+    });
+</script>
+
+</body>
+</html>
